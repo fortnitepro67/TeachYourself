@@ -9,6 +9,8 @@ from src.audio.pitch_detection import nearest_target
 from src.content.guitar_notes import STANDARD_TUNING_FREQS
 from src.ui.theory_screen import TheoryScreen
 from src.ui.chord_practice_screen import ChordPracticeScreen
+from src.ui.roadmap_screen import RoadmapScreen
+from src.ui.fretboard_screen import FretboardScreen
 
 
 class NoteSignal(QObject):
@@ -94,9 +96,11 @@ class MainWindow(QWidget):
 
         self.tuner_tab = TunerTab()
         tabs = QTabWidget()
+        tabs.addTab(RoadmapScreen(), "Roadmap")
         tabs.addTab(self.tuner_tab, "Tuner")
         tabs.addTab(TheoryScreen(), "Theorie")
         tabs.addTab(ChordPracticeScreen(get_device=self.tuner_tab.current_device), "Akkord üben")
+        tabs.addTab(FretboardScreen(), "Noten")
 
         layout = QVBoxLayout()
         layout.addWidget(tabs)
